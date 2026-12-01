@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudentHub - Your Student Companion</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+
+        <h2 class="logo">StudentHub</h2>
+
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#tools">Tools</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+
+        <button class="login-btn">Get Started</button>
+
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <h1>Your Smart Student Companion 🎓</h1>
+
+        <p>
+            Everything you need to study smarter,
+            manage your time and achieve your goals.
+        </p>
+
+        <a href="#tools" class="start-btn">Explore Tools</a>
+
+    </section>
+
+
+    <!-- Tools Section -->
+    <section class="tools" id="tools">
+
+        <h2>Explore Our Tools</h2>
+
+        <div class="tools-container">
+
+            <div class="card" onclick="openCalculator()">
+    <h3>🧮 CGPA Calculator</h3>
+    <p>Calculate your semester CGPA easily.</p>
+    <button>Open Calculator</button>
+</div>
+
+            <div class="card">
+                <h3>📊 Attendance Calculator</h3>
+                <p>Track your college attendance.</p>
+            </div>
+
+            <div class="card">
+                <h3>📝 Notes Manager</h3>
+                <p>Organize your study notes.</p>
+            </div>
+
+            <div class="card">
+                <h3>📅 Study Planner</h3>
+                <p>Plan your daily study schedule.</p>
+            </div>
+
+            <div class="card">
+                <h3>📋 To-Do List</h3>
+                <p>Manage your daily tasks.</p>
+            </div>
+
+            <div class="card">
+                <h3>📄 Resume Builder</h3>
+                <p>Create your professional resume.</p>
+            </div>
+
+        </div>
+
+    </section>
+    <!-- CGPA Calculator -->
+
+<section class="calculator" id="calculator">
+
+    <h2>CGPA Calculator 🧮</h2>
+
+    <p>Enter your subject grades and credits.</p>
+
+    <div id="subjects">
+
+        <div class="subject">
+            <input type="number" placeholder="Grade Point" class="grade">
+            <input type="number" placeholder="Credits" class="credit">
+        </div>
+
+        <div class="subject">
+            <input type="number" placeholder="Grade Point" class="grade">
+            <input type="number" placeholder="Credits" class="credit">
+        </div>
+
+    </div>
+
+    <button onclick="addSubject()">+ Add Subject</button>
+
+    <button onclick="calculateCGPA()">Calculate CGPA</button>
+
+    <h3 id="result">Your CGPA: --</h3>
+
+</section>
+
+<!-- Attendance Calculator -->
+
+<section class="attendance" id="attendance">
+
+    <h2>📊 Attendance Calculator</h2>
+
+    <p>Calculate your attendance percentage easily.</p>
+
+    <div class="attendance-box">
+
+        <input
+            type="number"
+            id="totalClasses"
+            placeholder="Total Classes"
+            min="1"
+        >
+
+        <input
+            type="number"
+            id="attendedClasses"
+            placeholder="Classes Attended"
+            min="0"
+        >
+
+        <input
+            type="number"
+            id="targetAttendance"
+            placeholder="Target Attendance (%)"
+            value="75"
+            min="1"
+            max="100"
+        >
+
+        <button onclick="calculateAttendance()">
+            Calculate Attendance
+        </button>
+
+        <h3 id="attendanceResult">
+            Your Attendance: --
+        </h3>
+
+        <h3 id="classesNeeded"></h3>
+
+    </div>
+
+</section>
+<section id="notes">
+    <h2>📝 Notes Manager</h2>
+    <p>Write and save your study notes.</p>
+
+    <input type="text" id="noteTitle"
+        placeholder="Enter Note Title">
+
+    <textarea id="noteContent"
+        placeholder="Write your notes here..."></textarea>
+
+    <button onclick="saveNote()">Save Note</button>
+
+    <div id="notesList"></div>
+</section>
+<!-- Study Planner -->
+
+<section id="planner">
+
+    <h2>📅 Study Planner</h2>
+
+    <p>Plan your daily study schedule.</p>
+
+    <input
+        type="text"
+        id="subject"
+        placeholder="Enter Subject Name"
+    >
+
+    <input
+        type="text"
+        id="task"
+        placeholder="Enter Study Task"
+    >
+
+    <label>Study Date:</label>
+
+    <input
+        type="date"
+        id="studyDate"
+    >
+
+    <label>Study Time:</label>
+
+    <input
+        type="time"
+        id="studyTime"
+    >
+
+    <button id="addTaskBtn">Add Task</button>
+
+    <div id="taskList"></div>
+
+</section>
+<!-- Resume Builder Section -->
+
+<section id="resume">
+
+    <h2>📄 Professional Resume Builder</h2>
+
+    <p>Create your professional resume easily.</p>
+
+    <div class="resume-container">
+
+        <h3>Personal Information</h3>
+
+        <input type="text" id="fullName"
+        placeholder="Enter Your Full Name">
+
+        <input type="email" id="email"
+        placeholder="Enter Your Email">
+
+        <input type="tel" id="phone"
+        placeholder="Enter Your Phone Number">
+
+        <input type="text" id="address"
+        placeholder="Enter Your Address">
+
+        <h3>Career Objective</h3>
+
+        <textarea id="objective"
+        placeholder="Write Your Career Objective"></textarea>
+
+        <h3>Education Details</h3>
+
+        <input type="text" id="degree"
+        placeholder="Enter Your Degree">
+
+        <input type="text" id="college"
+        placeholder="Enter College Name">
+
+        <input type="text" id="year"
+        placeholder="Year of Passing">
+
+        <input type="text" id="cgpa"
+        placeholder="Enter Your CGPA">
+
+        <h3>Skills</h3>
+
+        <textarea id="skills"
+        placeholder="Enter Your Skills"></textarea>
+
+        <h3>Projects</h3>
+
+        <textarea id="projects"
+        placeholder="Describe Your Projects"></textarea>
+
+        <h3>Experience</h3>
+
+        <textarea id="experience"
+        placeholder="Enter Your Experience or Internship"></textarea>
+
+        <button onclick="generateResume()">
+            Generate Resume
+        </button>
+
+    </div>
+
+    <div id="resumePreview"></div>
+
+</section>
+
+<!-- End Resume Builder -->
+    <!-- About Section -->
+    <section class="about" id="about">
+
+        <h2>About StudentHub</h2>
+
+
+        <p>
+            StudentHub is designed to help students
+            learn, organize and grow every day.
+        </p>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 StudentHub. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
